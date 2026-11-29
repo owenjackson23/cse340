@@ -127,3 +127,13 @@ CREATE TABLE roles (
 	role_name VARCHAR(50) UNIQUE NOT NULL,
 	role_description TEXT
 );
+
+-- ========================================
+-- Insert sample data: Roles
+-- ========================================
+INSERT INTO roles (role_name, role_description) VALUES
+	('user', 'Standard user with basic access'),
+	('admin', 'Administrator with full system access')
+	;
+
+SELECT * FROM roles;
