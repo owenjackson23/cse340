@@ -3,7 +3,7 @@ import db from './db.js';
 const createUser = async (name, email, passwordHash) => {
     const default_role = 'user';
     const query = `
-        INSERT INT users (name, email, password_hash, role_id) VALUES
+        INSERT INTO users (name, email, password_hash, role_id) VALUES
             ($1, $2, $3,
                 (SELECT role_id
                 FROM roles
