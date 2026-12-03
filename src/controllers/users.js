@@ -18,7 +18,7 @@ const processUserRegistrationForm = async (req, res) => {
 
         // Redirect to the home page after a successful registration
         req.flash('success', 'Registration successful! Please log in.');
-        res.redirect('/');
+        res.redirect('/login');
     } catch (error) {
         console.error('Error registering user:', error);
         req.flash('error', 'An error occurred during registration. Please try again.');
