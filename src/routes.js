@@ -27,6 +27,9 @@ router.get('/logout', processLogout);
 // Route for user dashboard (requires login)
 router.get('/dashboard', requireLogin, showDashboard);
 
+// Route for user management page (requires admin role)
+router.get('/users', requireRole('admin'), showUsersPage);
+
 // Route for new organization page
 router.get('/new-organization', requireRole('admin'), showNewOrganizationForm);
 // Route to handle new organization form submission
