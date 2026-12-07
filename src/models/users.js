@@ -78,4 +78,22 @@ const getAllUsers = async () => {
     return result.rows;
 };
 
-export { createUser, authenticateUser, getAllUsers };
+const assignVolunteerToProject = async (userId, projectId) => {
+    const query = `
+        INSERT INTO volunteer (user_id, project_id)
+        VALUES ($1, $2);
+    `;
+
+    await db.query(query, [userId, projectId]);
+};
+
+const removeVolunteerFromProject = async (userId, projectId) => {
+    const query = `
+        DELETE FROM volunteer
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+
+    await db.query(query, [userId, projectId]);
+};
+
+export { createUser, authenticateUser, getAllUsers, assignVolunteerToProject, removeVolunteerFromProject };
