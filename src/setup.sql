@@ -152,3 +152,23 @@ CREATE TABLE users (
 	role_id INTEGER REFERENCES roles(role_id),
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+
+
+-- ========================================
+-- Volunteer Table
+-- ========================================
+CREATE TABLE volunteer (
+	user_id INT NOT NULL,
+	project_id INT NOT NULL,
+
+	PRIMARY KEY (user_id, project_id),
+
+	FOREIGN KEY (user_id)
+		REFERENCES users(user_id)
+		ON DELETE CASCADE,
+
+	FOREIGN KEY (project_id)
+		REFERENCES project(project_id)
+		ON DELETE CASCADE
+);
