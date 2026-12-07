@@ -146,8 +146,8 @@ const processVolunteerRemoval = async (req, res) => {
     const projectId = req.params.projectId;
 
     try {
-        await removeVolunteerFromProject(userId, projectId);
-        req.flash('success', 'You have successfully removed yourself from this project.');
+        const removedVolunteer = await removeVolunteerFromProject(userId, projectId);
+        req.flash('success', `You have successfully removed yourself from ${removedVolunteer.project_title}.`);
         res.redirect(`/dashboard`);
     } catch (error) {
         console.error('Error during volunteer removal:', error);
