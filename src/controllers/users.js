@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { createUser, authenticateUser, getAllUsers, assignVolunteerToProject, removeVolunteerFromProject } from '../models/users.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -116,4 +116,25 @@ const showUsersPage = async (req, res) => {
     res.render('users', { title, users });
 };
 
-export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUsersPage };
+const processVolunteerAssignment = async (req, res) => {
+    // Check if user is logged in first
+    if (!req.session || !req.session.user) {
+        req.flash('error', 'You must be logged in to volunteer for projects.');
+        return res.redirect('/login');
+    }
+
+    const userId = req.session.user.user_id;
+    const projectId = req.params.projectId;
+
+    try {
+        await assignVolunteerToProject(userId, projectId);
+        req.flash('success', 'You have successfully volunteered for this project.');
+        res.redirect(`/dashboard`);
+    } catch (error) {
+        console.error('Error during volunteer assignment:', error);
+        req.flash('error', 'An error occurred while attempting to volunteer. Please try again.');
+        res.redirect(`/project/${projectId}`);
+    }
+};
+
+export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUsersPage, processVolunteerAssignment };
