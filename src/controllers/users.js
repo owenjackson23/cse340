@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers, assignVolunteerToProject, removeVolunteerFromProject } from '../models/users.js';
+import { getProjectsByVolunteer } from '../models/projects.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -76,10 +77,19 @@ const requireLogin = (req, res, next) => {
 
 const showDashboard = (req, res) => {
     const user = req.session.user;
+    const title = 'Dashboard';
+    const projects = getProjectsByVolunteer(user.user_id);
+
+    projects.forEach(project => {
+        project.formattedDate = project.date.toDateString();
+    });
+
     res.render('dashboard', {
-        title: 'Dashboard',
+        title,
         name: user.name,
-        email: user.email
+        email: user.email,
+        role: user.role_name,
+        projects
     });
 };
 
