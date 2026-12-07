@@ -10,10 +10,29 @@
         </p>
         <p>Username: <%= email %>
         </p>
+        <p>Role: <%= role %>
+        </p>
 
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/users">Manage Users</a></p>
             <% } %>
+
+                <h2>Your Projects</h2>
+                <ul>
+                    <% projects.forEach(project=> { %>
+                        <li>
+                            <strong>
+                                <a href="/projects/<%= project.project_id %>">
+                                    <%= project.name %>
+                                </a>
+                            </strong> - <%= project.formattedDate %>
+                                <form action="/projects/<%= project.project_id %>/remove" method="POST"
+                                    style="display:inline;">
+                                    <button type="submit">Remove</button>
+                                </form>
+                        </li>
+                        <% }); %>
+                </ul>
 
     </main>
 
