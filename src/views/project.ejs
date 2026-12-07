@@ -31,6 +31,15 @@
                 </li>
                 <% }) %>
         </ul>
+
+        <form action="/projects/<%= project.project_id %>/assign" method="POST">
+            <button type="submit">Add To Your Projects</button>
+        </form>
+
+        <form action="/projects/<%= project.project_id %>/remove" method="POST">
+            <button type="submit">Remove From Your Projects</button>
+        </form>
+
         <% if (user && user.role_name==='admin' ) { %>
             <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
 
