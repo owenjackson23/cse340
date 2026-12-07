@@ -93,7 +93,8 @@ const removeVolunteerFromProject = async (userId, projectId) => {
         WHERE user_id = $1 AND project_id = $2;
     `;
 
-    await db.query(query, [userId, projectId]);
+    const result = await db.query(query, [userId, projectId]);
+    return result.rows[0]; // Return the deleted row if needed
 };
 
 export { createUser, authenticateUser, getAllUsers, assignVolunteerToProject, removeVolunteerFromProject };
