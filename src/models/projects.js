@@ -123,4 +123,32 @@ const updateProject = async (project_id, title, description, location, date, org
     return result.rows[0].project_id;
 };
 
-export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject, updateProject };
+const getProjectsByVolunteer = async (userId) => {
+    const query = `
+        SELECT
+            u.user_id,
+            u.name,
+            p.project_id,
+            p.title,
+            p.description,
+            p.date,
+            p.location,
+            p.organization_id,
+            o.organization_name
+        FROM public.project p
+            JOIN public.organization o
+                ON p.organization_id = o.organization_id
+            JOIN public.volunteer v
+                ON p.project_id = v.project_id
+            JOIN public.users u
+                ON v.user_id = u.user_id
+        WHERE user_id = $1;
+        `;
+
+    const queryParams = [userId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows;
+};
+
+export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectsByVolunteer };
