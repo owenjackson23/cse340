@@ -131,4 +131,19 @@ const processVolunteerAssignment = async (req, res) => {
     }
 };
 
-export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUsersPage, processVolunteerAssignment };
+const processVolunteerRemoval = async (req, res) => {
+    const userId = req.session.user.user_id;
+    const projectId = req.params.projectId;
+
+    try {
+        await removeVolunteerFromProject(userId, projectId);
+        req.flash('success', 'You have successfully removed yourself from this project.');
+        res.redirect(`/dashboard`);
+    } catch (error) {
+        console.error('Error during volunteer removal:', error);
+        req.flash('error', 'An error occurred while attempting to remove yourself from the project. Please try again.');
+        res.redirect(`/project/${projectId}`);
+    }
+};
+
+export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUsersPage, processVolunteerAssignment, processVolunteerRemoval };
