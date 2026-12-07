@@ -117,12 +117,6 @@ const showUsersPage = async (req, res) => {
 };
 
 const processVolunteerAssignment = async (req, res) => {
-    // Check if user is logged in first
-    if (!req.session || !req.session.user) {
-        req.flash('error', 'You must be logged in to volunteer for projects.');
-        return res.redirect('/login');
-    }
-
     const userId = req.session.user.user_id;
     const projectId = req.params.projectId;
 
