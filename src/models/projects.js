@@ -154,7 +154,7 @@ const getProjectsByVolunteer = async (userId) => {
 const isVolunteerAssignedToProject = async (userId, projectId) => {
     const query = `
         SELECT user_id, project_id
-        FROM volunteer_project
+        FROM volunteer
         WHERE user_id = $1 AND project_id = $2;
     `;
 
