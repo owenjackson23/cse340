@@ -75,10 +75,10 @@ const requireLogin = (req, res, next) => {
     next();
 };
 
-const showDashboard = (req, res) => {
+const showDashboard = async (req, res) => {
     const user = req.session.user;
     const title = 'Dashboard';
-    const projects = getProjectsByVolunteer(user.user_id);
+    const projects = await getProjectsByVolunteer(user.user_id);
 
     res.render('dashboard', {
         title,
