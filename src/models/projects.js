@@ -134,7 +134,7 @@ const getProjectsByVolunteer = async (userId) => {
             p.date,
             p.location,
             p.organization_id,
-            o.name AS organization_name,
+            o.name AS organization_name
         FROM public.project p
             JOIN public.organization o
                 ON p.organization_id = o.organization_id
@@ -142,7 +142,7 @@ const getProjectsByVolunteer = async (userId) => {
                 ON p.project_id = v.project_id
             JOIN public.users u
                 ON v.user_id = u.user_id
-        WHERE user_id = $1;
+        WHERE u.user_id = $1;
         `;
 
     const queryParams = [userId];
