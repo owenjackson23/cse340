@@ -80,10 +80,6 @@ const showDashboard = (req, res) => {
     const title = 'Dashboard';
     const projects = getProjectsByVolunteer(user.user_id);
 
-    projects.forEach(project => {
-        project.formattedDate = project.date.toDateString();
-    });
-
     res.render('dashboard', {
         title,
         name: user.name,
