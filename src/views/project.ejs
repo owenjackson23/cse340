@@ -33,7 +33,7 @@
         </ul>
 
         <% if (user && isVolunteer) { %>
-            <form action="/projects/<%= project.project_id %>/remove" method="POST">
+            <form action="/projects/<%= projectDetails.project_id %>/remove" method="POST">
                 <button type="submit">Remove Project</button>
             </form>
             <% } if (user && !isVolunteer) { %>
