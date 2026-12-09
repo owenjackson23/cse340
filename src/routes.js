@@ -64,4 +64,8 @@ router.post('/edit-project/:id', requireRole('admin'), projectValidation, proces
 router.get('/edit-category/:id', requireRole('admin'), showEditCategoryForm);
 router.post('/edit-category/:id', requireRole('admin'), categoryValidation, processEditCategoryForm);
 
+// Routes for volunteer assignment and removal
+router.post('/projects/:projectId/assign', requireLogin, processVolunteerAssignment);
+router.post('/projects/:projectId/remove', requireLogin, processVolunteerRemoval);
+
 export default router;
