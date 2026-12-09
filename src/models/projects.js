@@ -151,4 +151,17 @@ const getProjectsByVolunteer = async (userId) => {
     return result.rows;
 };
 
-export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectsByVolunteer };
+const isVolunteerAssignedToProject = async (userId, projectId) => {
+    const query = `
+        SELECT user_id, project_id
+        FROM volunteer_project
+        WHERE user_id = $1 AND project_id = $2;
+    `;
+
+    const queryParams = [userId, projectId];
+    const result = await db.query(query, queryParams);
+
+    return result.rows.length > 0;
+};
+
+export { getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectsByVolunteer, isVolunteerAssignedToProject };
