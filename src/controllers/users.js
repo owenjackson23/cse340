@@ -148,7 +148,7 @@ const processVolunteerRemoval = async (req, res) => {
     } catch (error) {
         console.error('Error during volunteer removal:', error);
         req.flash('error', 'An error occurred while attempting to remove yourself from the project. Please try again.');
-        res.redirect(`/project/${projectId}`);
+        res.redirect(`/dashboard`);
     }
 };
 
