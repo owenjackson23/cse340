@@ -48,7 +48,12 @@ const showProjectDetailsPage = async (req, res) => {
     const projectDate = projectDetails.date
         .toDateString();
 
-    const isVolunteer = await isVolunteerAssignedToProject(req.user.userId, projectId);
+    let isVolunteer = false;
+
+    if (req.session.user) {
+        const userId = req.session.user.user_id;
+        isVolunteer = await isVolunteerAssignedToProject(userId, projectId);
+    }
 
     res.render('project', { title, projectDetails, categories, projectDate, isVolunteer });
 };
