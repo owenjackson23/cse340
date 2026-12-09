@@ -32,18 +32,20 @@
                 <% }) %>
         </ul>
 
-        <form action="/projects/<%= project.project_id %>/assign" method="POST">
-            <button type="submit">Add To Your Projects</button>
-        </form>
+        <% if (user && isVolunteer) { %>
+            <form action="/projects/<%= project.project_id %>/remove" method="POST">
+                <button type="submit">Remove Project</button>
+            </form>
+            <% } if (user && !isVolunteer) { %>
+                <form action="/projects/<%= projectDetails.project_id %>/assign" method="POST">
+                    <button type="submit">Join Project</button>
+                </form>
+                <% } %>
 
-        <form action="/projects/<%= project.project_id %>/remove" method="POST">
-            <button type="submit">Remove From Your Projects</button>
-        </form>
+                    <% if (user && user.role_name==='admin' ) { %>
+                        <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
 
-        <% if (user && user.role_name==='admin' ) { %>
-            <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
-
-            <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>
-            <% } %>
+                        <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>
+                        <% } %>
     </main>
     <%- include('partials/footer') %>

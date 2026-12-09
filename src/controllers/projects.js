@@ -48,7 +48,9 @@ const showProjectDetailsPage = async (req, res) => {
     const projectDate = projectDetails.date
         .toDateString();
 
-    res.render('project', { title, projectDetails, categories, projectDate });
+    const isVolunteer = await isVolunteerAssignedToProject(req.user.userId, projectId);
+
+    res.render('project', { title, projectDetails, categories, projectDate, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {
@@ -123,19 +125,6 @@ const processEditProjectForm = async (req, res) => {
     req.flash('success', 'Project updated successfully!');
 
     res.redirect(`/project/${projectId}`);
-};
-
-const isVolunteer = async (req, res) => {
-    const userId = req.session.user.user_id;
-    const projectId = req.params.projectId;
-
-    try {
-        const assigned = await isVolunteerAssignedToProject(userId, projectId);
-        return assigned;
-    } catch (error) {
-        console.error('Error checking volunteer assignment:', error);
-        throw new Error('Error checking volunteer assignment');
-    }
 };
 
 export { showProjectsPage, showProjectDetailsPage, showNewProjectForm, processNewProjectForm, showEditProjectForm, processEditProjectForm, projectValidation };
